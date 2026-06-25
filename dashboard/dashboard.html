@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!-- nav -->
+    <nav class="bg-[#778873] grid grid-cols-3 items-center p-2">
+      <div>
+        <h1 class="text-[25px] font-bold text-[#F1F3E0] ml-10">Pet Shelter</h1>
+      </div>
+    
+      <div class="flex justify-center gap-5">
+        <a href="" class="text-[#D2DCB6]">Home</a>
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]">Donasi</a>
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]">Events</a>
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]">Blogs</a>
+      </div>
+    
+      <div class="flex justify-end mr-10">
+        <a href="">
+          <img 
+            src="img/unduhan (10).jpeg" 
+            alt="Profile" 
+            class="w-[40px] h-[40px] rounded-full border-2 border-[#F1F3E0] object-cover cursor-pointer hover:scale-105 transition"
+          />
+        </a>
+      </div>
+    </nav>
+    <!-- end nav -->
+    <div class="relative w-[1000px] overflow-hidden mx-auto">
+      <!-- Carousel Track -->
+      <div id="carousel" class="flex transition-all duration-500">
+        <a href="#">
+          <img
+            src="img/1.jpg"
+            class="w-[1000px] h-[220px] object-cover"
+            alt=""
+          />
+        </a>
+        <a href="#">
+          <img
+            src="img/2.jpg"
+            class="w-[1000px] h-[220px] object-cover"
+            alt=""
+          />
+        </a>
+        <a href="#">
+          <img
+            src="img/3.jpg"
+            class="w-[1000px] h-[220px] object-cover"
+            alt=""
+          />
+        </a>
+        <a href="#">
+          <img
+            src="img/3.jpg"
+            class="w-[1000px] h-[220px] object-cover"
+            alt=""
+          />
+        </a>
+        <a href="#">
+          <img
+            src="img/3.jpg"
+            class="w-[1000px] h-[220px] object-cover"
+            alt=""
+          />
+        </a>
+        <a href="#">
+          <img
+            src="img/3.jpg"
+            class="w-[1000px] h-[220px] object-cover"
+            alt=""
+          />
+        </a>
+      </div>
+      <!-- Buttons -->
+
+      <button
+        id="prev"
+        class="absolute top-1/2 left-2 -translate-y-1/2 bg-black/50 text-white px-2 rounded"
+      >
+        ‹
+      </button>
+      <button
+        id="next"
+        class="absolute top-1/2 right-2 -translate-y-1/2 bg-black/50 text-white px-2 rounded"
+      >
+        ›
+      </button>
+    </div>
+
+    <!-- script carousel -->
+    <section>
+      <script>
+        const carousel = document.getElementById("carousel");
+        const totalSlides = carousel.children.length;
+        let index = 0;
+
+        document.getElementById("next").onclick = () => {
+          index = (index + 1) % totalSlides;
+          carousel.style.transform = `translateX(-${index * 1000}px)`;
+        };
+
+        document.getElementById("prev").onclick = () => {
+          index = (index - 1 + totalSlides) % totalSlides;
+          carousel.style.transform = `translateX(-${index * 1000}px)`;
+        };
+      </script>
+    </section>
+    <!-- end script carousel -->
+
+    <!-- card para hewan -->
+    <h1
+      class="text-center text-[18px] text-[#778873] mt-5 font-bold tracking-wide"
+    >
+      Pilih Sahabat Barumu!
+    </h1>
+    <div class="card flex gap-3 justify-center mt-5">
+      <a
+        href=""
+        class="w-[150px] h-[150px] rounded-2xl bg-[#F1F3E0] flex flex-col justify-center items-center hover:bg-[#D2DCB6] transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <img src="img/Vector.png" alt="" class="h-[50px]" />
+        <p class="text-center text-[#A1BC98] mt-2 font-bold">-Kucing-</p>
+      </a>
+      <a
+        href=""
+        class="w-[150px] h-[150px] rounded-2xl bg-[#F1F3E0] flex flex-col justify-center items-center hover:bg-[#D2DCB6] transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <img src="img/Vector (1).png" alt="" class="h-[50px]" />
+        <p class="text-center text-[#A1BC98] mt-2 font-bold">-Anjing-</p>
+      </a>
+      <a
+        href=""
+        class="w-[150px] h-[150px] rounded-2xl bg-[#F1F3E0] flex flex-col justify-center items-center hover:bg-[#D2DCB6] transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <img
+          src="img/fluent_animal-rabbit-24-regular.png"
+          alt=""
+          class="h-[50px]"
+        />
+        <p class="text-center text-[#A1BC98] mt-2 font-bold">-Kelici-</p>
+      </a>
+      <a
+        href=""
+        class="w-[150px] h-[150px] rounded-2xl bg-[#F1F3E0] flex flex-col justify-center items-center hover:bg-[#D2DCB6] transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <img src="img/mingcute_bird-line.png" alt="" class="h-[50px]" />
+        <p class="text-center text-[#A1BC98] mt-2 font-bold">-Burung-</p>
+      </a>
+    </div>
+
+    <!-- tombol rehome -->
+    <div class="flex justify-center mt-5">
+      <a
+        href=""
+        class="text-center px-10 py-2 text-[#F1F3E0] bg-[#778873] hover:text-[white] hover:bg-[#A1BC98] rounded-2xl transition-all duration-300 transform hover:-translate-y-2"
+        >Rehome Hewan</a
+      >
+    </div>
+  </body>
+</html>

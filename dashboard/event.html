@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/output.css" />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    />
+    </head>
+    <body>
+    <!-- nav -->
+    <nav class="bg-[#778873] grid grid-cols-3 items-center p-2">
+      <div>
+        <h1 class="text-[25px] font-bold text-[#F1F3E0] ml-10">Pet Shelter</h1>
+      </div>
+    
+      <div class="flex justify-center gap-5">
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]">Home</a>
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]">Donasi</a>
+        <a href="" class="text-[#D2DCB6]">Events</a>
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]">Blogs</a>
+      </div>
+    
+      <div class="flex justify-end mr-10">
+        <a href="">
+          <img 
+            src="img/unduhan (10).jpeg" 
+            alt="Profile" 
+            class="w-[40px] h-[40px] rounded-full border-2 border-[#F1F3E0] object-cover cursor-pointer hover:scale-105 transition"
+          />
+        </a>
+      </div>
+    </nav>
+    <!-- end nav -->
+    
+
+    <!-- hero  -->
+    <section class="bg-[#778873] h-[532px] pt-[150px]">
+        <h1 class="text-center text-white text-[50px] font-bold">
+            IKUTI KEGIATAN SERU PET SHELTER!!
+        </h1>
+        <p class="text-center text-[18px] text-[#D2DCB6]">
+            Langsung scrol ke bawah ajah, dan ikutin keseruannya
+        </p>
+        </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- galery -->
+    <h1 class="text-[#778873] mt-5 text-center text-[30px] font-bold mb-5">Galery of Event</h1>
+
+    <div class="relative w-[900px] overflow-hidden mx-auto">
+        <div id="carousel" class="flex transition-all duration-500">
+            <img src="img/1.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/2.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/3.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/4.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+            <img src="img/5.jpg" alt="" class="w-[300px] h-[300px] object-cover"/>
+        </div>
+
+        <button id="prev" class="absolute top-1/2 left-2 -translate-y-1/2 bg-[#778873] text-white px-2 rounded">‹</button>
+        <button id="next" class="absolute top-1/2 right-2 -translate-y-1/2 bg-[#778873] text-white px-2 rounded">›</button>
+    </div>
+
+    <script>
+        const carousel = document.getElementById("carousel");
+        const slideWidth = 300; 
+        const visibleSlides = 3; 
+        const totalSlides = carousel.children.length;
+        let index = 0;
+
+        function updateCarousel() {
+            carousel.style.transform = `translateX(-${index * slideWidth}px)`;
+        }
+
+        document.getElementById("next").onclick = () => {
+            index++;
+            if (index > totalSlides - visibleSlides) index = 0; 
+            updateCarousel();
+        };
+
+        document.getElementById("prev").onclick = () => {
+        index--;
+        if (index < 0) index = totalSlides - visibleSlides; 
+        updateCarousel();
+        };
+    </script>
+
+    <!-- Event -->
+    <section class="mt-10 ">
+        <h1 class="text-center text-[#778873] text-[30px] font-bold">Event</h1>
+        <p class="text-lg font-semibold flex items-center gap-1 text-[#A1BC98] ml-[100px] mt-[50px]">
+            Upcoming
+            <span class="flex ml-1 space-x-1">
+                <span class="dot text-[#A1BC98]">.</span>
+                <span class="dot text-[#A1BC98]">.</span>
+                <span class="dot text-[#A1BC98]">.</span>
+            </span>
+        </p>
+
+        <!-- mulai list event -->
+        <div class="mt-[50px]">
+            <div>
+                <hr>
+                <div class="flex gap-5 px-[100px] py-[100px]">
+                    <div class="w-[60px] mt-[50px] ">
+                        <p class="text-[30px] text-center text-[#778873] font-bold">June</p>
+                        <hr class="w-2 mx-auto border-[#778873]" />
+                        <p class="text-[50px] text-center text-[#778873] font-bold">6</p>
+                    </div>
+                    <div>
+                        <img src="" alt="" class="w-[500px] h-[300px]">
+                    </div>
+                    <div class="flex flex-col gap-2" >
+                        <h1 class="text-[#778873] text-[25px] font-bold">Pet Health Event</h1>
+                        <h2 class="text-[#778873]">Jl. Jendral Sudirman, Dome Balikpapan</h2>
+                        <p class="tracking-[1px] text-[#778873]">08:00-00:00</p>
+                        
+                        <p class="text-[#778873] ">Event kali ini akan semakin spesial dengan hadirnya Kim Jennie dari Blackpink sebagai tamu utama! Jangan lewatkan momen langka penuh kejutan dan pengalaman eksklusif ini. Pastikan kamu jadi bagian dari acara luar biasa ini — sebelum tiket habis! </p>
+                        <hr>
+
+                    </div>
+                </div>
+            </div>
+            <div>
+                <hr>
+                <div class="flex gap-5 px-[100px] py-[100px]">
+                    <div class="w-[60px] mt-[50px] ">
+                        <p class="text-[30px] text-center text-[#778873] font-bold">June</p>
+                        <hr class="w-2 mx-auto border-[#778873]" />
+                        <p class="text-[50px] text-center text-[#778873] font-bold">6</p>
+                    </div>
+                    <div>
+                        <img src="" alt="" class="w-[500px] h-[300px]">
+                    </div>
+                    <div class="flex flex-col gap-2" >
+                        <h1 class="text-[#778873] text-[25px] font-bold">Pet Health Event</h1>
+                        <h2 class="text-[#778873]">Jl. Jendral Sudirman, Dome Balikpapan</h2>
+                        <p class="tracking-[1px] text-[#778873]">08:00-00:00</p>
+                        
+                        <p class="text-[#778873] ">Event kali ini akan semakin spesial dengan hadirnya Kim Jennie dari Blackpink sebagai tamu utama! Jangan lewatkan momen langka penuh kejutan dan pengalaman eksklusif ini. Pastikan kamu jadi bagian dari acara luar biasa ini — sebelum tiket habis! </p>
+                        <hr>
+
+                    </div>
+                </div>
+            </div>
+            <div>
+                <hr>
+                <div class="flex gap-5 px-[100px] py-[100px]">
+                    <div class="w-[60px] mt-[50px] ">
+                        <p class="text-[30px] text-center text-[#778873] font-bold">June</p>
+                        <hr class="w-2 mx-auto border-[#778873]" />
+                        <p class="text-[50px] text-center text-[#778873] font-bold">6</p>
+                    </div>
+                    <div>
+                        <img src="" alt="" class="w-[500px] h-[300px]">
+                    </div>
+                    <div class="flex flex-col gap-2" >
+                        <h1 class="text-[#778873] text-[25px] font-bold">Pet Health Event</h1>
+                        <h2 class="text-[#778873]">Jl. Jendral Sudirman, Dome Balikpapan</h2>
+                        <p class="tracking-[1px] text-[#778873]">08:00-00:00</p>
+                        
+                        <p class="text-[#778873] ">Event kali ini akan semakin spesial dengan hadirnya Kim Jennie dari Blackpink sebagai tamu utama! Jangan lewatkan momen langka penuh kejutan dan pengalaman eksklusif ini. Pastikan kamu jadi bagian dari acara luar biasa ini — sebelum tiket habis! </p>
+                        <hr>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

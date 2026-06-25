@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pet Shelter - Donasi</title>
+    <link rel="stylesheet" href="../src/output.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-[#F1F3E0]">
+    <!-- NAVBAR -->
+    <nav class="bg-[#778873] grid grid-cols-3 items-center p-3">
+      <!-- Logo -->
+      <h1 class="text-[25px] font-bold text-[#F1F3E0] ml-10">Pet Shelter</h1>
+
+      <!-- Menu -->
+      <div class="flex justify-center gap-6 font-medium">
+        <a href="#" class="text-[#F1F3E0] hover:text-[#D2DCB6] hover:underline"
+          >Home</a
+        >
+        <a href="#" class="text-[#D2DCB6] underline">Donasi</a>
+        <a href="#" class="text-[#F1F3E0] hover:text-[#D2DCB6] hover:underline"
+          >Events</a
+        >
+        <a href="#" class="text-[#F1F3E0] hover:text-[#D2DCB6] hover:underline"
+          >Blogs</a
+        >
+      </div>
+
+      <!-- Profile -->
+      <div class="flex justify-end mr-10">
+        <a href="#">
+          <img
+            src="img/unduhan (10).jpeg"
+            alt="Profile"
+            class="w-[40px] h-[40px] rounded-full border border-[#F1F3E0] object-cover cursor-pointer hover:scale-105 transition"
+          />
+        </a>
+      </div>
+    </nav>
+
+    <!-- INSTRUKSI BANK -->
+    <section class="flex flex-grow justify-center items-center p-6">
+      <div
+        class="bg-white shadow-lg rounded-xl p-6 flex flex-col items-center gap-5 w-[350px]"
+      >
+        <!-- ICON -->
+        <div class="text-[40px] text-[#778873]">
+          <i class="fa-solid fa-dollar-sign"></i>
+        </div>
+
+        <!-- Title -->
+        <h3 class="text-[#778873] text-[22px] font-semibold">Bank BSI</h3>
+
+        <!-- List -->
+        <ol class="list-decimal text-[#A1BC98] space-y-1 text-[15px]">
+          <li>Masukan Nama</li>
+          <li>Transfer ke rekening yang tersedia</li>
+          <li>Upload bukti transfer</li>
+          <li>Klik tombol "Kirim Donasi"</li>
+          <li>Tunggu konfirmasi dari admin</li>
+        </ol>
+
+        <!-- Buttons -->
+        <div class="flex flex-col w-full gap-3 mt-3">
+          <a
+            href="#"
+            class="bg-[#778873] hover:bg-[#647462] transition text-white w-full py-2 rounded-lg font-semibold text-center"
+            >Lanjut</a
+          >
+          <a
+            href="#"
+            class="bg-[#778873] hover:bg-[#647462] transition text-white w-full py-2 rounded-lg font-semibold text-center"
+            >Tutup</a
+          >
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

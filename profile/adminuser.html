@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="bg-white text-[#778873]">
+    <nav
+      class="flex justify-between bg-[#778873] items-center p-2 sticky top-0 z-50"
+    >
+      <div>
+        <h1 class="text-[#F1F3E0] text-[25px] font-bold ml-10">
+          ADMIN PET SHELTER
+        </h1>
+      </div>
+      <div>
+        <a href="#">
+          <img
+            src=""
+            alt="Profile"
+            class="w-10 h-10 rounded-full border-2 border-[#F1F3E0] object-cover cursor-pointer hover:scale-105 transition mr-10"
+          />
+        </a>
+      </div>
+    </nav>
+
+    <div class="flex h-screen">
+      <!-- Sidebar -->
+      <aside
+        class="fixed inset-y-0 left-0 w-64 bg-[#F1F3E0] shadow-md overflow-y-auto z-40"
+      >
+        <div class="p-4 text-xl font-bold text-[#778873]">Admin Panel</div>
+        <nav class="mt-5">
+          <div class="block py-2 px-4 bg-[#D2DCB6] rounded text-[#778873]">
+            Akun
+          </div>
+          <a
+            href="{{ route('admin-donasi') }}"
+            class="block py-2 px-4 hover:bg-[#D2DCB6] rounded text-[#778873]"
+            >Donasi</a
+          >
+          <a
+            href="{{ route('admin-event') }}"
+            class="block py-2 px-4 hover:bg-[#D2DCB6] rounded text-[#778873]"
+            >Events</a
+          >
+          <a
+            href="#"
+            class="block py-2 px-4 hover:bg-[#D2DCB6] rounded text-[#778873]"
+            >Pets</a
+          >
+          <a
+            href="{{ route('admin-galery') }}"
+            class="block py-2 px-4 hover:bg-[#D2DCB6] rounded text-[#778873]"
+            >Galery</a
+          >
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="flex-1 p-6 overflow-auto ml-64 min-h-screen">
+        <div class="flex justify-between items-center mb-6">
+          <h1 class="text-2xl font-bold text-[#778873]">Dashboard-Account</h1>
+          <div class="flex items-center gap-4">
+            <input
+              type="text"
+              placeholder="Search..."
+              class="border rounded px-3 py-1 text-[#778873] border-[#778873] focus:outline-none focus:ring-0 focus:border-[#778873]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 mb-6">
+          <div class="p-4 shadow rounded bg-[#F1F3E0]">
+            <h1 class="text-[15px] text-center font-bold text-[#778873]">
+              Jumlah User
+            </h1>
+            <div class="flex gap-1 justify-center text-[30px] font-medium">
+              <p class="text-[#778873]">90</p>
+              <p class="text-[#778873]">orang</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- tombol buka modal -->
+          <button
+            class="text-white bg-[#A1BC98] p-2 rounded-2xl w-[200px] text-center mb-5 cursor-pointer hover:bg-[#778873] transition"
+          >
+            <i class="fa-solid fa-plus mr-2"></i> Tambah Akun
+          </button>
+        </div>
+
+        <!-- Table -->
+        <div class="bg-white shadow rounded overflow-auto text-[#778873]">
+          <table class="min-w-full">
+            <thead class="bg-[#A1BC98] text-white">
+              <tr>
+                <th class="px-4 py-2 text-left">Name</th>
+                <th class="px-4 py-2 text-left">Email</th>
+                <th class="px-4 py-2 text-left">Password</th>
+                <th class="px-4 py-2 text-left">Role</th>
+                <th class="px-4 py-2 text-left">actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t">
+                <td class="px-4 py-2">xylie</td>
+                <td class="px-4 py-2">xyliele@gmail.com</td>
+                <td class="px-4 py-2">123456789</td>
+                <td class="px-4 py-2">Admin</td>
+                <td class="px-4 py-2">
+                  <button type="button" id="openEditData" href="#">
+                    <i class="fa-solid fa-pen-to-square mr-3"></i>
+                  </button>
+                  <a href="#"><i class="fa-solid fa-trash"></i></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

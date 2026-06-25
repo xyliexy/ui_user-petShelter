@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#F1F3E0]">
+    <!-- nav -->
+    <nav class="bg-[#778873] grid grid-cols-3 items-center p-2">
+      <div>
+        <h1 class="text-[25px] font-bold text-[#F1F3E0] ml-10">Pet Shelter</h1>
+      </div>
+    
+      <div class="flex justify-center gap-5">
+         <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]">Home</a>
+        <a href="" class="text-[#D2DCB6]">Donasi</a>
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]">Events</a>
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]">Blogs</a>
+      </div>
+    
+      <div class="flex justify-end mr-10">
+        <a href="">
+          <img 
+            src="img/unduhan (10).jpeg" 
+            alt="Profile" 
+            class="w-[40px] h-[40px] rounded-full border-2 border-[#F1F3E0] object-cover cursor-pointer hover:scale-105 transition"
+          />
+        </a>
+      </div>
+    </nav>
+    <!-- end nav -->
+
+    <!-- MAIN DONATION FORM -->
+    <section class="flex justify-center items-center flex-grow">
+      <div
+        class="bg-white shadow-md rounded-xl p-6 flex flex-col items-center gap-5 w-[350px]"
+      >
+        <!-- ICON -->
+        <div class="text-[40px] text-[#778873]">
+          <i class="fa-solid fa-dollar-sign"></i>
+        </div>
+
+        <!-- TITLE -->
+        <h2 class="text-[#556b4e] text-[22px] font-semibold text-center">
+          Form Donasi
+        </h2>
+
+        <!-- INPUT -->
+        <input
+          type="text"
+          placeholder="Masukkan Nama"
+          class="w-full p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#778873] text-gray-600"
+        />
+
+        <!-- INFO REKENING -->
+        <div class="text-center">
+          <p class="text-[#778873] font-medium">Nomor Telp</p>
+          <p class="text-[#556b4e] font-bold text-[18px]">0823456789</p>
+        </div>
+
+        <!-- INPUT FILE -->
+        <div class="flex flex-col gap-2 w-full">
+          <label class="text-[#556b4e] font-semibold"
+            >Upload Bukti Transfer</label
+          >
+          <input
+            type="file"
+            class="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#778873] file:text-white hover:file:bg-[#647462] cursor-pointer"
+          />
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <button
+          class="bg-[#778873] hover:bg-[#647462] transition text-white w-full py-2 rounded-lg font-semibold cursor-pointer"
+        >
+          Kirim Donasi
+        </button>
+      </div>
+    </section>
+  </body>
+</html>

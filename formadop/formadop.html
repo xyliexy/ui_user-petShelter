@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/output.css" />
+  </head>
+  <body class="min-h-screen bg-[#F1F3E0] flex items-center justify-center">
+    <div class="w-[500px] max-w-md bg-white rounded-2xl shadow-lg p-6">
+      <h1 class="text-2xl font-bold text-center text-[#778873] mb-6">
+        Form Adopsi
+      </h1>
+
+      <form class="space-y-4">
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold text-gray-700">Nama</label>
+          <input
+            type="text"
+            placeholder="Nama"
+            class="border border-[#A1BC98] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#A1BC98]"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold text-gray-700">Email</label>
+          <input
+            type="email"
+            placeholder="Email"
+            class="border border-[#A1BC98] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#A1BC98]"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold text-gray-700">
+            Tanggal Perjanjian
+          </label>
+          <input
+            type="date"
+            class="border border-[#A1BC98] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#A1BC98]"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold text-gray-700">
+            Waktu Pengambilan (24 jam)
+          </label>
+          <input
+            placeholder="pakai yg 24 jam"
+            type="time"
+            class="border border-[#A1BC98] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#A1BC98]"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-[#778873] text-white font-semibold py-2 rounded-lg hover:bg-[#8fae86] transition"
+        >
+          Buat Janji
+        </button>
+      </form>
+
+      <a
+        href=""
+        class="block text-center mt-4 text-sm text-[#778873] hover:underline"
+      >
+        Batalkan
+      </a>
+    </div>
+  </body>
+</html>

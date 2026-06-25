@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contoh Komen Scroll (Tailwind)</title>
+    <!-- Tailwind CDN untuk prototyping cepat -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Sedikit styling supaya scrollbar lebih mirip mobile */
+      .scrollbar-thin::-webkit-scrollbar {
+        height: 6px;
+        width: 6px;
+      }
+      .scrollbar-thin::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-neutral-100 min-h-screen flex items-center justify-center p-6"
+  >
+    <!-- Tombol buka modal (contoh) -->
+    <button
+      id="openBtn"
+      class="px-4 py-2 bg-green-700 text-white rounded-md shadow"
+    >
+      Buka Komentar
+    </button>
+
+    <!-- Modal comment mirip TikTok/IG -->
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black/50 hidden items-end md:items-center justify-center z-30"
+    >
+      <div
+        class="w-full md:w-2/5 bg-white rounded-t-2xl md:rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[80vh]"
+      >
+        <!-- Header -->
+        <div class="flex items-center justify-between px-4 py-3 border-b">
+          <h3 class="text-lg font-semibold">Komentar</h3>
+          <button id="closeBtn" class="text-gray-500 hover:text-gray-900">
+            Tutup ✕
+          </button>
+        </div>
+
+        <!-- Area komentar (scrollable) -->
+        <div
+          id="commentsWrapper"
+          class="px-4 py-3 overflow-y-auto scrollbar-thin"
+          style="max-height: calc(80vh - 120px)"
+        >
+          <!-- Comments akan di-render ke sini -->
+          <ul id="commentsList" class="space-y-3"></ul>
+
+          <!-- Sentinel untuk infinite scroll -->
+          <div id="sentinel" class="py-4"></div>
+        </div>
+
+        <!-- Input baru (fixed di bawah modal) -->
+        <div class="px-4 py-3 border-t flex items-center gap-3">
+          <input
+            id="inputComment"
+            type="text"
+            placeholder="Tulis komentar..."
+            class="flex-1 bg-gray-100 rounded-full px-4 py-2 outline-none focus:ring-2 focus:ring-green-200"
+          />
+          <button
+            id="sendBtn"
+            class="px-3 py-1 bg-green-700 text-white rounded-full"
+          >
+            Kirim
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Contoh data komentar (kalau terhubung ke backend, ganti dengan fetch API)
+      const sampleUsers = [
+        { name: "Alya", handle: "alya17" },
+        { name: "Rian", handle: "rian_91" },
+        { name: "Budi", handle: "budimen" },
+        { name: "Sari", handle: "sari.light" },
+        { name: "Tono", handle: "tono.id" },
+        { name: "Maya", handle: "mayaaa" },
+      ];
+
+      function randomText() {
+        const texts = [
+          "Keren banget! 😍",
+          "Setujuuuu",
+          "Waw, bener-bener inspiratif.",
+          "Kapan buka event lagi nih?",
+          "Bisa share lokasinya?",
+          "Love this!",
+          "Terharu bacanya.",
+        ];
+        return texts[Math.floor(Math.random() * texts.length)];
+      }
+
+      // Simpan komentar di array lokal agar demo bisa infinite append
+      let comments = [];
+      let page = 0; // pagination sederhana
+      const pageSize = 8;
+
+      function makeComment(id, user, text) {
+        return {
+          id,
+          user,
+          text,
+          time: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          liked: false,
+        };
+      }
+
+      // generate batch komentar dummy
+      function generateBatch() {
+        const batch = [];
+        for (let i = 0; i < pageSize; i++) {
+          const user =
+            sampleUsers[Math.floor(Math.random() * sampleUsers.length)];
+          const id = "c_" + (page * pageSize + i + 1);
+          batch.push(makeComment(id, user, randomText()));
+        }
+        page++;
+        return batch;
+      }
+
+      // render satu komentar ke DOM
+      function renderCommentItem(c) {
+        const li = document.createElement("li");
+        li.className = "flex gap-3 items-start";
+        li.innerHTML = `
+        <div class="w-10 h-10 rounded-full bg-green-200 flex items-center justify-center font-semibold text-green-800">${c.user.name.charAt(0)}</div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <span class="font-medium text-sm">${c.user.name}</span>
+            <span class="text-xs text-gray-400">@${c.user.handle} · ${c.time}</span>
+          </div>
+          <p class="text-sm mt-1">${c.text}</p>
+          <div class="mt-2 flex items-center gap-4 text-sm text-gray-500">
+            <button data-id="${c.id}" class="likeBtn flex items-center gap-1 hover:text-red-500">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7-4.4-9-7.1C1.8 11.8 3.3 7 7.7 6.3 9.5 6 11 6.9 12 8c1-1.1 2.5-2 4.3-1.7 4.4.7 5.9 5.5 4.7 7.6-2 2.7-9 7.1-9 7.1z"/></svg>
+              <span class="likeCount">${Math.floor(Math.random() * 50)}</span>
+            </button>
+            <button class="replyBtn text-xs">Balas</button>
+          </div>
+        </div>
+      `;
+        return li;
+      }
+
+      // render batch ke list
+      function renderBatch(batch, append = true) {
+        const ul = document.getElementById("commentsList");
+        const frag = document.createDocumentFragment();
+        batch.forEach((c) => frag.appendChild(renderCommentItem(c)));
+        if (append) ul.appendChild(frag);
+        else {
+          ul.innerHTML = "";
+          ul.appendChild(frag);
+        }
+
+        // attach like button listeners (simple delegated approach would be better for perf)
+        attachLikeListeners();
+      }
+
+      function attachLikeListeners() {
+        const btns = document.querySelectorAll(".likeBtn");
+        btns.forEach((btn) => {
+          if (btn.dataset.bound) return; // jangan double bind
+          btn.dataset.bound = "1";
+          btn.addEventListener("click", (e) => {
+            const id = btn.dataset.id;
+            // toggle visual liked state
+            btn.classList.toggle("text-red-500");
+            const span = btn.querySelector(".likeCount");
+            let count = parseInt(span.textContent, 10);
+            if (btn.classList.contains("text-red-500")) count++;
+            else count--;
+            span.textContent = count;
+          });
+        });
+      }
+
+      // inisialisasi awal
+      function initComments() {
+        comments = [];
+        page = 0;
+        const first = generateBatch();
+        comments = comments.concat(first);
+        renderBatch(first, false);
+
+        // scroll to bottom behavior optional
+        // const wrapper = document.getElementById('commentsWrapper');
+        // wrapper.scrollTop = wrapper.scrollHeight;
+      }
+
+      // infinite load: ketika sentinel terlihat, tambahkan batch baru
+      const sentinel = document.getElementById("sentinel");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // simulate loading
+              const newBatch = generateBatch();
+              comments = comments.concat(newBatch);
+              renderBatch(newBatch, true);
+            }
+          });
+        },
+        {
+          root: document.getElementById("commentsWrapper"),
+          rootMargin: "0px",
+          threshold: 0.1,
+        }
+      );
+
+      // buka / tutup modal
+      const modal = document.getElementById("modal");
+      document.getElementById("openBtn").addEventListener("click", () => {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        // init only when modal opened
+        if (document.getElementById("commentsList").children.length === 0)
+          initComments();
+        // start observing sentinel (delay to ensure layout)
+        setTimeout(() => observer.observe(sentinel), 200);
+      });
+      document.getElementById("closeBtn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        observer.unobserve(sentinel);
+      });
+
+      // kirim komentar baru (prepend supaya muncul di atas)
+      document.getElementById("sendBtn").addEventListener("click", sendComment);
+      document
+        .getElementById("inputComment")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter") sendComment();
+        });
+
+      function sendComment() {
+        const input = document.getElementById("inputComment");
+        const text = input.value.trim();
+        if (!text) return;
+        const user = sampleUsers[0]; // di demo, selalu user pertama
+        const c = makeComment("c_user_" + Date.now(), user, text);
+        // tambahkan di awal DOM
+        const ul = document.getElementById("commentsList");
+        ul.insertBefore(renderCommentItem(c), ul.firstChild);
+        input.value = "";
+      }
+
+      // accessibility: tutup modal saat klik background
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          observer.unobserve(sentinel);
+        }
+      });
+    </script>
+  </body>
+</html>

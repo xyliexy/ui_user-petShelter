@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../../src/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!-- OVERLAY -->
+    <div
+      id=""
+      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+    >
+      <!-- MODAL -->
+      <div
+        class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden"
+      >
+        <!-- GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <!-- IMAGE SECTION -->
+          <div class="relative">
+            <img
+              src="https://i.pinimg.com/736x/13/39/97/13399765d98831fa312e65a701530301.jpg"
+              alt="gambar"
+              class="w-full h-full object-cover"
+            />
+
+            <!-- INFO BADGES -->
+            <div class="absolute bottom-4 left-4 right-4 flex gap-3">
+              <div class="flex-1 bg-[#F1F3E0] rounded-xl p-2 text-center">
+                <p class="text-xs text-[#778873] uppercase">Age</p>
+                <p class="text-sm font-semibold text-[#778873]">30 bulan</p>
+              </div>
+              <div class="flex-1 bg-[#F1F3E0] rounded-xl p-2 text-center">
+                <p class="text-xs text-[#778873] uppercase">Gender</p>
+                <p class="text-sm font-semibold text-[#778873]">Boy</p>
+              </div>
+              <div class="flex-1 bg-[#F1F3E0] rounded-xl p-2 text-center">
+                <p class="text-xs text-[#778873] uppercase">Status</p>
+                <p class="text-sm font-semibold text-[#778873]">Siap</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTENT SECTION -->
+          <div class="p-6 flex flex-col gap-4">
+            <button onclick="" class="text-[#778873] cursor-pointer text-right">
+              <i class="fa-solid fa-x"></i>
+            </button>
+            <h1 class="text-[#778873] text-2xl font-semibold">Judul</h1>
+
+            <p class="text-gray-600 leading-relaxed">
+              Ini adalah deskripsi panjang. Bisa berisi cerita, penjelasan, atau
+              informasi detail tentang gambar yang ditampilkan.
+            </p>
+
+            <!-- TAGS -->
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span
+                class="text-sm bg-[#778873]/10 text-[#778873] px-3 py-1 rounded-full"
+              >
+                #tags
+              </span>
+              <span
+                class="text-sm bg-[#778873]/10 text-[#778873] px-3 py-1 rounded-full"
+              >
+                #cute
+              </span>
+            </div>
+
+            <!-- button -->
+            <a
+              href="#"
+              class="text-[#F1F3E0] bg-[#778873] flex justify-center items-center h-[50px] rounded-2xl hover:bg-[#63725f]"
+              >Adopsi</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

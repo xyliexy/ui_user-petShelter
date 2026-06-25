@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav
+      class="bg-[#778873] grid grid-cols-3 items-center p-2 top-0 sticky z-50"
+    >
+      <div>
+        <h1 class="text-[25px] font-bold text-[#F1F3E0] ml-10">Pet Shelter</h1>
+      </div>
+      <div class="flex justify-center gap-5">
+        <a href="" class="text-[#D2DCB6]">Home</a>
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]"
+          >Donasi</a
+        >
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]"
+          >Events</a
+        >
+        <a href="" class="text-[#F1F3E0] hover:underline hover:text-[#D2DCB6]"
+          >Blogs</a
+        >
+      </div>
+      <div class="flex justify-end mr-10 text-[25px] text-[#F1F3E0]">
+        <a href="#"><i class="fa-regular fa-circle-user"></i></a>
+      </div>
+    </nav>
+    <!-- END NAV -->
+
+    <div class="card flex gap-3 justify-center mt-5">
+      <a
+        href=""
+        class="w-[150px] h-[150px] rounded-2xl bg-[#F1F3E0] flex flex-col justify-center items-center hover:bg-[#D2DCB6] transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <img src="img/Vector.png" alt="" class="h-[50px]" />
+        <p class="text-center text-[#A1BC98] mt-2 font-bold">-Kucing-</p>
+      </a>
+      <a
+        href=""
+        class="w-[150px] h-[150px] rounded-2xl bg-[#F1F3E0] flex flex-col justify-center items-center hover:bg-[#D2DCB6] transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <img src="img/Vector (1).png" alt="" class="h-[50px]" />
+        <p class="text-center text-[#A1BC98] mt-2 font-bold">-Anjing-</p>
+      </a>
+      <a
+        href=""
+        class="w-[150px] h-[150px] rounded-2xl bg-[#F1F3E0] flex flex-col justify-center items-center hover:bg-[#D2DCB6] transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <img
+          src="img/fluent_animal-rabbit-24-regular.png"
+          alt=""
+          class="h-[50px]"
+        />
+        <p class="text-center text-[#A1BC98] mt-2 font-bold">-Kelici-</p>
+      </a>
+      <div
+        class="w-[150px] h-[150px] rounded-2xl flex flex-col justify-center items-center bg-[#D2DCB6]"
+      >
+        <img src="img/mingcute_bird-line.png" alt="" class="h-[50px]" />
+        <p class="text-center text-[#A1BC98] mt-2 font-bold">-Burung-</p>
+      </div>
+    </div>
+    <!-- End Card -->
+
+    <!-- Search -->
+    <div class="flex justify-center mt-10">
+      <div
+        class="flex items-center gap-2 bg-white border border-[#778873] rounded-lg p-2 w-[500px]"
+      >
+        <input
+          type="text"
+          placeholder="Search..."
+          class="outline-none flex-1 text-[#778873]"
+        />
+        <i class="fa-solid fa-magnifying-glass text-[#778873]"></i>
+      </div>
+    </div>
+
+    <div>
+      <div class="mt-[70px] px-5">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
+        >
+          <!-- card  baru -->
+          <button onclick="openpet()">
+            <div
+              class="w-full h-[300px] object-cover flex flex-col gap-2 justify-center items-center bg-[#F1F3E0] rounded-xl transition-all duration-300 ease-in-out transform hover:-translate-y-2 hover:shadow-xl"
+            >
+              <img
+                src="https://i.pinimg.com/736x/13/39/97/13399765d98831fa312e65a701530301.jpg"
+                alt=""
+                class="h-[200px] w-[250px] object-cover"
+              />
+              <div class="flex gap-5 justify-center">
+                <h1 class="text-[#778873] text-[20px] font-bold">Chello</h1>
+                <p class="text-[#A1BC98] text-[18px] font-medium">boy</p>
+              </div>
+            </div>
+          </button>
+
+          <!-- MODAL -->
+          <div
+            id="thepet"
+            class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+          >
+            <!-- MODAL -->
+            <div
+              class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden"
+            >
+              <!-- GRID -->
+              <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- IMAGE SECTION -->
+                <div class="relative">
+                  <img
+                    src="https://i.pinimg.com/736x/13/39/97/13399765d98831fa312e65a701530301.jpg"
+                    alt="gambar"
+                    class="w-full h-full object-cover"
+                  />
+
+                  <!-- INFO BADGES -->
+                  <div class="absolute bottom-4 left-4 right-4 flex gap-3">
+                    <div class="flex-1 bg-[#F1F3E0] rounded-xl p-2 text-center">
+                      <p class="text-xs text-[#778873] uppercase">Age</p>
+                      <p class="text-sm font-semibold text-[#778873]">
+                        30 bulan
+                      </p>
+                    </div>
+                    <div class="flex-1 bg-[#F1F3E0] rounded-xl p-2 text-center">
+                      <p class="text-xs text-[#778873] uppercase">Gender</p>
+                      <p class="text-sm font-semibold text-[#778873]">Boy</p>
+                    </div>
+                    <div class="flex-1 bg-[#F1F3E0] rounded-xl p-2 text-center">
+                      <p class="text-xs text-[#778873] uppercase">Status</p>
+                      <p class="text-sm font-semibold text-[#778873]">Siap</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CONTENT SECTION -->
+                <div class="p-6 flex flex-col gap-4">
+                  <button
+                    onclick="closepet()"
+                    class="text-[#778873] cursor-pointer text-right"
+                  >
+                    <i class="fa-solid fa-x"></i>
+                  </button>
+                  <h1 class="text-[#778873] text-2xl font-semibold">Judul</h1>
+
+                  <p
+                    class="text-gray-600 leading-relaxed max-h-[150px] overflow-y-auto"
+                  >
+                    Ini adalah deskripsi panjang. Bisa berisi cerita,
+                    penjelasan, atau informasi detail tentang gambar yang
+                    ditampilkan.
+                  </p>
+
+                  <!-- TAGS -->
+                  <div class="flex flex-wrap gap-2 mt-auto">
+                    <span
+                      class="text-sm bg-[#778873]/10 text-[#778873] px-3 py-1 rounded-full"
+                    >
+                      #tags
+                    </span>
+                    <span
+                      class="text-sm bg-[#778873]/10 text-[#778873] px-3 py-1 rounded-full"
+                    >
+                      #cute
+                    </span>
+                  </div>
+
+                  <!-- button -->
+                  <a
+                    href="#"
+                    class="text-[#F1F3E0] bg-[#778873] flex justify-center items-center h-[50px] rounded-2xl hover:bg-[#63725f]"
+                    >Adopsi</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- END MODAL -->
+
+          <script>
+            function openpet() {
+              document.getElementById("thepet").classList.remove("hidden");
+            }
+            function closepet() {
+              document.getElementById("thepet").classList.add("hidden");
+            }
+          </script>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
